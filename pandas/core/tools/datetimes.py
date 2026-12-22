@@ -647,6 +647,8 @@ def _to_datetime_with_unit(
         if (mask | (in_int64_range & (arg == int_values))).all():
             # With all-round-or-NaN entries, we give the requested unit
             #  back like with integers
+            # GH#71444 Avoid OOB from NaN cast to int64 (INT64_MAX on riscv64)
+            int_values[mask] = 0
             result = _to_datetime_with_unit(
                 int_values,
                 unit=unit,
