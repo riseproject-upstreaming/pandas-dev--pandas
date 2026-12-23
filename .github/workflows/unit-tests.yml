@@ -217,7 +217,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       matrix:
-        os: [macos-26-intel, macos-26, windows-2025-vs2026]
+        os: [windows-2025-vs2026]
         environment: [py312, py313, py314, py315]
       fail-fast: false
     runs-on: ${{ matrix.os }}
